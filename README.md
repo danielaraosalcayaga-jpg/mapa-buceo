@@ -4,6 +4,12 @@ Página web gratuita con los centros autorizados por la DGTM para **capacitació
 
 Fuente: [listados de la DGTM](https://www.directemar.cl/directemar/intereses-maritimos/buceo-y-deportes-nauticos/buceo-deportivo/entidades-de-buceo-deportivo), actualización del 2 de octubre de 2026. Ubicaciones: © colaboradores de OpenStreetMap.
 
+## Autoría y derechos
+
+© 2026 Daniel Araos Alcayaga. Todos los derechos reservados sobre el diseño, el desarrollo y la organización de la información de esta página.
+
+No incluye lo que pertenece a terceros: los listados oficiales (DGTM), los mapas y coordenadas (colaboradores de OpenStreetMap, licencia ODbL), Leaflet (licencia BSD) y las tipografías de Google Fonts.
+
 ## Qué es cada archivo
 
 | Archivo | Para qué sirve |

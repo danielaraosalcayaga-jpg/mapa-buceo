@@ -1,0 +1,106 @@
+﻿id,nombre,latitud,longitud,region,precision,nota,fuente_osm
+arica,Arica,-18.47852,-70.32114,Arica y Parinacota,por verificar,Centro de la ciudad,https://www.openstreetmap.org/relation/269826
+arica-18sep,"Calle 18 de Septiembre, Arica",-18.48783,-70.29378,Arica y Parinacota,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/339197080
+arica-pesquero,"Máximo Lira, sector muelle pesquero, Arica",-18.47562,-70.32028,Arica y Parinacota,por verificar,"Calle encontrada, sin número",https://www.openstreetmap.org/way/455337163
+arica-espana,"Av. España, Arica",-18.45270,-70.29962,Arica y Parinacota,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/780565062
+playa-blanca-iqq,"Playa Blanca, Iquique",-20.33096,-70.14332,Tarapacá,por verificar,Centro del poblado,https://www.openstreetmap.org/node/2990615223
+punta-gruesa,Punta Gruesa,-20.35885,-70.17936,Tarapacá,exacta,,https://www.openstreetmap.org/node/7774049976
+pabellon-pica,Pabellón de Pica,-20.90576,-70.13977,Tarapacá,por verificar,Caleta del mismo nombre,https://www.openstreetmap.org/node/5292193492
+chanavayita,Chanavayita,-20.70337,-70.18836,Tarapacá,por verificar,Caleta; la playa no está identificada,https://www.openstreetmap.org/way/1460866636
+golf-iqq,Club de Golf Playa Blanca,-20.33668,-70.14759,Tarapacá,por verificar,Se ubica el club; la poza no está identificada,https://www.openstreetmap.org/way/271419368
+quillagua,"Calle Quillagua, Iquique",-20.25033,-70.12374,Tarapacá,por verificar,Dirección administrativa; número no encontrado,https://www.openstreetmap.org/way/303846158
+pichalo,"Punta Pichalo, Pisagua",-19.60115,-70.23259,Tarapacá,exacta,,https://www.openstreetmap.org/node/7774102690
+genaro-gallo,"Calle Genaro Gallo, Iquique",-20.21908,-70.13612,Tarapacá,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/32714188
+balneario-antof,"Balneario Municipal, Antofagasta",-23.67098,-70.40902,Antofagasta,exacta,,https://www.openstreetmap.org/way/95023083
+juan-lopez,Juan López,-23.51200,-70.53389,Antofagasta,por verificar,Centro del poblado,https://www.openstreetmap.org/node/1389143950
+isla-santa-maria,Isla Santa María,-23.43874,-70.60738,Antofagasta,exacta,Isla: el acceso es por mar,https://www.openstreetmap.org/way/11547145
+la-chimba,Playa La Chimba,-23.55560,-70.40378,Antofagasta,exacta,,https://www.openstreetmap.org/way/488983703
+argentina-antof,"Av. Argentina, Antofagasta",-23.67507,-70.40326,Antofagasta,por verificar,Hay más de una casa 91 en esa avenida,https://www.openstreetmap.org/way/188382075
+taltal,Taltal,-25.40856,-70.49094,Antofagasta,por verificar,Varadero de Taltal; el club y La Puntilla no están identificados,https://www.openstreetmap.org/node/4714901364
+caldera,Caldera,-27.06309,-70.82377,Atacama,por verificar,Caleta de pescadores; la lista solo indica la bahía,https://www.openstreetmap.org/node/9520607665
+bahia-inglesa,Bahía Inglesa,-27.10232,-70.85592,Atacama,por verificar,Centro del poblado; la lista solo indica la bahía,https://www.openstreetmap.org/node/977677594
+calderilla,Playa Calderilla,-27.09076,-70.84741,Atacama,por verificar,La lista solo indica la bahía,https://www.openstreetmap.org/way/1033117534
+el-morro,"Playa El Morro, sector Bahía Inglesa",-27.11071,-70.93207,Atacama,por verificar,Se usa Punta Morro; la playa no está identificada,https://www.openstreetmap.org/node/7774631022
+la-virgen,Playa La Virgen,-27.36286,-70.95825,Atacama,exacta,,https://www.openstreetmap.org/way/285157052
+chanaral-aceituno,Caleta Chañaral de Aceituno,-29.07818,-71.49027,Atacama,exacta,,https://www.openstreetmap.org/node/214232758
+huasco,Huasco,-28.46512,-71.22079,Atacama,por verificar,Centro de la ciudad; la lista solo indica la bahía,https://www.openstreetmap.org/relation/1572197
+vallenar,"Calle Arturo Prat, Vallenar",-28.57327,-70.76476,Atacama,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/85029910
+isla-damas,Isla Damas,-29.23534,-71.52630,Coquimbo,exacta,Isla: el acceso es por mar,https://www.openstreetmap.org/way/11524283
+isla-choros,Isla Choros,-29.26697,-71.54060,Coquimbo,exacta,Isla: el acceso es por mar,https://www.openstreetmap.org/way/11524277
+punta-choros,Punta de Choros,-29.24707,-71.46162,Coquimbo,por verificar,Centro del poblado,https://www.openstreetmap.org/node/214185237
+san-agustin,"Caleta San Agustín, Punta de Choros",-29.24692,-71.46733,Coquimbo,exacta,,https://www.openstreetmap.org/node/8423850217
+chungungo,Chungungo,-29.44692,-71.29957,Coquimbo,por verificar,Centro del poblado; el varadero no está identificado,https://www.openstreetmap.org/node/214233114
+coquimbo,Coquimbo,-29.95318,-71.33795,Coquimbo,por verificar,Centro de la ciudad; la lista no precisa el punto,https://www.openstreetmap.org/relation/1588926
+herradura,"Playa La Herradura, Coquimbo",-29.97934,-71.35027,Coquimbo,exacta,,https://www.openstreetmap.org/way/100856946
+costanera-herradura,"La Herradura, Coquimbo",-29.97934,-71.35027,Coquimbo,por verificar,Se usa la playa; número de la avenida no encontrado,https://www.openstreetmap.org/way/100856946
+totoralillo,"Caleta Totoralillo, Coquimbo",-30.07344,-71.37731,Coquimbo,por verificar,Hay otras caletas Totoralillo en la región,https://www.openstreetmap.org/node/959448954
+guanaqueros,Guanaqueros,-30.19469,-71.43077,Coquimbo,por verificar,Caleta; la lista no precisa el punto,https://www.openstreetmap.org/node/959054239
+tongoy,Tongoy,-30.25595,-71.49880,Coquimbo,por verificar,Caleta; la lista no precisa el punto,https://www.openstreetmap.org/node/958990596
+endeiza-tongoy,"Dolores Endeiza 185, Tongoy",-30.26298,-71.49311,Coquimbo,exacta,,https://www.openstreetmap.org/way/371323987
+puerto-aldea,Puerto Aldea,-30.29582,-71.60938,Coquimbo,por verificar,Centro del poblado,https://www.openstreetmap.org/node/214208819
+los-vilos,Los Vilos,-31.90943,-71.50952,Coquimbo,por verificar,Caleta; la lista solo indica la ciudad,https://www.openstreetmap.org/node/3355314353
+pichidangui,Pichidangui,-32.13621,-71.52955,Coquimbo,por verificar,Caleta; la lista solo indica la bahía o el pueblo,https://www.openstreetmap.org/way/140570888
+barroilhet,Buceo Pichidangui,-32.13749,-71.52819,Coquimbo,por verificar,Punto con ese nombre en OpenStreetMap; número no confirmado,https://www.openstreetmap.org/node/5941649163
+los-molles,Los Molles,-32.23956,-71.51367,Valparaíso,por verificar,Centro del pueblo; la caleta no está identificada,https://www.openstreetmap.org/node/946142836
+papudo,Caleta de Papudo,-32.50593,-71.44925,Valparaíso,exacta,,https://www.openstreetmap.org/node/5189559722
+zapallar,Caleta de Zapallar,-32.55283,-71.46567,Valparaíso,exacta,,https://www.openstreetmap.org/node/958429891
+zapallar-bahia,Bahía de Zapallar,-32.55048,-71.46234,Valparaíso,por verificar,La lista solo indica la bahía o sectores de ella,https://www.openstreetmap.org/node/8308985548
+cachagua,Cachagua,-32.58884,-71.45199,Valparaíso,por verificar,"Se usa Caleta Las Cujas, Cachagua",https://www.openstreetmap.org/node/5290885043
+maitencillo,Caleta de Maitencillo,-32.64895,-71.44093,Valparaíso,exacta,,https://www.openstreetmap.org/node/5437699251
+horcon,Caleta Horcón,-32.70876,-71.48971,Valparaíso,exacta,,https://www.openstreetmap.org/node/4419207601
+quintero,Quintero,-32.78207,-71.52701,Valparaíso,por verificar,Caleta de Quintero; la lista solo indica la bahía o la ciudad,https://www.openstreetmap.org/node/1638104080
+papagallo,"Caleta Papagallo, Quintero",-32.78381,-71.53608,Valparaíso,exacta,,https://www.openstreetmap.org/node/1347501775
+ritoque,Ritoque,-32.81771,-71.53025,Valparaíso,por verificar,Centro del sector,https://www.openstreetmap.org/node/214203988
+valparaiso,Valparaíso,-33.04584,-71.61967,Valparaíso,por verificar,Centro de la ciudad; la lista solo indica la bahía,https://www.openstreetmap.org/relation/110808
+baron,"Muelle Barón, Valparaíso",-33.04030,-71.60840,Valparaíso,exacta,,https://www.openstreetmap.org/way/33724095
+membrillo,"Caleta El Membrillo, Valparaíso",-33.02197,-71.63235,Valparaíso,exacta,,https://www.openstreetmap.org/way/269297301
+torpederas,"Playa Las Torpederas, Valparaíso",-33.02202,-71.64420,Valparaíso,exacta,,https://www.openstreetmap.org/way/358423970
+laguna-verde,"Laguna Verde, Valparaíso",-33.10456,-71.66756,Valparaíso,por verificar,Centro del poblado,https://www.openstreetmap.org/node/214228110
+quintay,Caleta Quintay,-33.19264,-71.70091,Valparaíso,exacta,,https://www.openstreetmap.org/node/4242237861
+yates-algarrobo,Club de Yates Algarrobo,-33.36260,-71.67177,Valparaíso,exacta,,https://www.openstreetmap.org/way/122593035
+algarrobo,Algarrobo,-33.36917,-71.66805,Valparaíso,por verificar,Centro de la ciudad; la lista no precisa el punto,https://www.openstreetmap.org/relation/296844
+cdn-algarrobo,"Club Deportivo Nacional, Algarrobo",-33.36631,-71.67950,Valparaíso,exacta,,https://www.openstreetmap.org/way/1474001973
+recreo,"Av. Escuadra Libertadora, Recreo, Viña del Mar",-33.02656,-71.58070,Valparaíso,por verificar,Se usa la marina de la misma avenida; la lista dice s/n°,https://www.openstreetmap.org/way/120776308
+cochrane-valpo,"Calle Cochrane, Valparaíso",-33.03917,-71.62842,Valparaíso,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/541686380
+tejas-verdes,"Tejas Verdes, San Antonio",-33.61913,-71.61867,Valparaíso,por verificar,Centro del sector,https://www.openstreetmap.org/node/10968553062
+escuela-naval,"Escuela Naval Arturo Prat, Valparaíso",-33.02080,-71.63513,Valparaíso,exacta,,https://www.openstreetmap.org/way/28161144
+condell,"Calle Condell, Valparaíso",-33.04492,-71.62354,Valparaíso,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/25480767
+hanga-roa,"Hanga Roa, Rapa Nui",-27.14811,-109.42734,Valparaíso,por verificar,Centro del pueblo; la lista solo indica la isla,https://www.openstreetmap.org/node/214231955
+apina-nui,"Apina Nui, Rapa Nui",-27.15638,-109.44150,Valparaíso,por verificar,Sector; dirección sin número,https://www.openstreetmap.org/node/4797397724
+san-juan-bautista,"San Juan Bautista, Isla Robinson Crusoe",-33.63572,-78.83132,Valparaíso,por verificar,Centro del pueblo; la lista solo indica la isla,https://www.openstreetmap.org/node/214229285
+santa-sonia,"Calle Santa Sonia, La Cisterna",-33.52155,-70.65730,Metropolitana,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/976814276
+gope,"Salomón Sack 600, Cerrillos",-33.49542,-70.71290,Metropolitana,exacta,,https://www.openstreetmap.org/node/4283518690
+peldehue,"Peldehue, Colina",-33.13831,-70.66257,Metropolitana,por verificar,Sector probable; la dirección solo indica un kilómetro de la carretera,https://www.openstreetmap.org/node/5999508737
+ramon-cruz,"Ramón Cruz 1176, Ñuñoa",-33.46599,-70.58073,Metropolitana,exacta,,https://www.openstreetmap.org/way/123660722
+antunez,"Calle Carlos Antúnez, Providencia",-33.42839,-70.60897,Metropolitana,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/1461515922
+cerrillos-6100,Av. Cerrillos 6100,-33.49830,-70.69251,Metropolitana,por verificar,El mapa usa otro nombre para la avenida,https://www.openstreetmap.org/way/108628643
+pichilemu,Pichilemu,-34.38445,-72.01214,O'Higgins,por verificar,Caleta de pescadores; la lista solo indica la bahía,https://www.openstreetmap.org/node/5281091973
+constitucion,Constitución,-35.33183,-72.41190,Maule,por verificar,Centro de la ciudad; la lista solo indica la bahía,https://www.openstreetmap.org/relation/296369
+chome,Caleta Chome,-36.77336,-73.21057,Biobío,exacta,,https://www.openstreetmap.org/node/1846290190
+ramuntcho,Playa Ramuntcho,-36.75241,-73.18544,Biobío,exacta,,https://www.openstreetmap.org/way/338727762
+laguna-chica,Laguna Chica de San Pedro de la Paz,-36.84938,-73.08482,Biobío,por verificar,Centro de la laguna; la lista no precisa la orilla,https://www.openstreetmap.org/way/32087675
+punta-parra,Playa Punta de Parra,-36.65817,-72.97225,Biobío,exacta,,https://www.openstreetmap.org/way/30929793
+lota,"Playa Blanca, sector Lota",-37.06230,-73.14295,Biobío,por verificar,Se usa la playa; número no encontrado,https://www.openstreetmap.org/way/87216683
+penco,"Los Carrera 230, Penco",-36.74103,-72.99464,Biobío,por verificar,La lista dice Carrera; también existe Javiera Carrera 230,https://www.openstreetmap.org/node/8505830218
+ucsc,"Alonso de Ribera 2850, Concepción",-36.79731,-73.05798,Biobío,exacta,,https://www.openstreetmap.org/way/109913545
+playa-blanca-caburgua,"Playa Blanca, Lago Caburgua",-39.18651,-71.81044,La Araucanía,exacta,,https://www.openstreetmap.org/way/509087124
+pucon,Pucón,-39.27311,-71.97776,La Araucanía,por verificar,Centro de la ciudad; el punto exacto no está identificado,https://www.openstreetmap.org/relation/1734577
+tolten,"Av. O'Higgins, Toltén",-39.17889,-73.16650,La Araucanía,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/83904124
+lago-palena,"Calle Lago Palena, Valdivia",-39.83801,-73.21722,Los Ríos,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/102459108
+independencia,"Calle Independencia, Valdivia",-39.81332,-73.24676,Los Ríos,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/28896717
+corral,Corral,-39.88773,-73.43145,Los Ríos,por verificar,Centro del pueblo; la lista solo indica la bahía,https://www.openstreetmap.org/relation/1785692
+lago-ranco,Lago Ranco,-40.32167,-72.48135,Los Ríos,por verificar,Centro del pueblo; la lista solo indica el lago,https://www.openstreetmap.org/relation/1791290
+panamericana,"Calle Panamericana, Puerto Montt",-41.44956,-72.95547,Los Lagos,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/24575412
+varas-963,"Antonio Varas 963, Puerto Montt",-41.47481,-72.94854,Los Lagos,exacta,,https://www.openstreetmap.org/node/12153853075
+riscos,"Los Riscos, Lago Llanquihue",-41.21990,-72.72822,Los Lagos,por verificar,Centro del sector,https://www.openstreetmap.org/node/3625699835
+lagartija,Isla Lagartija,-41.81070,-73.28739,Los Lagos,exacta,Isla: el acceso es por mar,https://www.openstreetmap.org/way/288957183
+cochamo,"Cochamó, Estuario de Reloncaví",-41.49256,-72.30793,Los Lagos,por verificar,Centro del pueblo; la lista solo indica el estuario,https://www.openstreetmap.org/relation/1798828
+curanue,"Curanué, Quellón",-43.03022,-73.57299,Los Lagos,por verificar,Centro del poblado,https://www.openstreetmap.org/node/214183242
+ramirez-640,"Eleuterio Ramírez 640, Puerto Aysén",-45.40499,-72.69928,Aysén,exacta,,https://www.openstreetmap.org/way/222003032
+michimalonco,"Michimalonco 1747, Coyhaique",-45.57837,-72.04865,Aysén,exacta,,https://www.openstreetmap.org/way/222768199
+tranquilo,Puerto Río Tranquilo,-46.62392,-72.67629,Aysén,por verificar,Centro del pueblo,https://www.openstreetmap.org/node/485835330
+laguna-esmeralda,"Laguna Esmeralda, Cochrane",-47.32169,-72.60001,Aysén,exacta,,https://www.openstreetmap.org/relation/17949183
+playa-vidal,"Playa Vidal, Lago Cochrane",-47.26662,-72.47349,Aysén,por verificar,Se usa la playa; el puente no está identificado,https://www.openstreetmap.org/way/1347198902
+angamos,"Calle Angamos, Punta Arenas",-53.15791,-70.89116,Magallanes,por verificar,"Calle encontrada, número no",https://www.openstreetmap.org/way/28315276
+chabunco,Parque Chabunco,-52.99236,-70.81742,Magallanes,por verificar,La lista dice frente al parque,https://www.openstreetmap.org/way/346590725
+san-isidro,Cabo San Isidro,-53.78206,-70.97410,Magallanes,exacta,,https://www.openstreetmap.org/node/7779550503

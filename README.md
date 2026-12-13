@@ -6,7 +6,7 @@ Fuente: [listados de la DGTM](https://www.directemar.cl/directemar/intereses-mar
 
 ## Autoría y derechos
 
-© 2026 Daniel Araos Alcayaga. Todos los derechos reservados sobre el diseño, el desarrollo y la organización de la información de esta página.
+© 2026 Daniel Araos Alcayaga. Todos los derechos reservados sobre los textos, el código y el diseño propios de esta página.
 
 No incluye lo que pertenece a terceros: los listados oficiales (DGTM), los mapas y coordenadas (colaboradores de OpenStreetMap, licencia ODbL), Leaflet (licencia BSD) y las tipografías de Google Fonts.
 
@@ -16,7 +16,8 @@ No incluye lo que pertenece a terceros: los listados oficiales (DGTM), los mapas
 |---|---|
 | `index.html` | La página que ven los visitantes |
 | `estilos.css` | Colores y tamaños |
-| `app.js` | Mapa, filtros, cifras, gráficos, fichas y "Cerca de mí" |
+| `vista-previa.png` | Imagen que aparece al compartir el enlace |
+| `app.js` | Mapa, filtros, regiones, fichas y "Cerca de mí" |
 | `datos.js` | Lee los CSV y une las entidades repetidas |
 | `revisar.html` | Tu página de control: dice qué falta completar |
 | `datos/centros.csv` | **El listado de la DGTM. Es el que se reemplaza** |
@@ -86,8 +87,8 @@ Si cambias `estilos.css`, `app.js` o `datos.js`, sube también el número (`?v=2
 
 ## Criterios usados
 
-- Las cifras, gráficos y notas cambian con el filtro. Un centro con varias regiones o actividades se cuenta en cada una.
-- Color del punto: lo que ofrecen los centros de ese lugar. Punto hueco: ubicación por verificar. El número indica cuántos centros hay.
+- Los totales por región cambian con los demás filtros. Un centro que trabaja en varias regiones se cuenta en cada una.
+- Color de la boya: azul es capacitación, rojo es buceo guiado y mitad y mitad es ambas. Centro blanco: ubicación por verificar. El número indica cuántos centros hay. Las boyas cercanas se juntan y se separan al acercar el mapa.
 - Se unieron filas cuando coinciden el nombre o la resolución, o el contacto junto con su teléfono, correo o dirección. Cada ficha conserva el texto original y, si los nombres diferían, el motivo de la unión.
 - Centros con distinto nombre dentro de una misma lista se dejaron separados, aunque compartan dueño.
 - Una ubicación es **exacta** solo si OpenStreetMap tiene ese lugar o ese número de calle. Es la posición del lugar, no necesariamente del local. Centros de pueblo, bahías y calles sin número quedan **por verificar**.

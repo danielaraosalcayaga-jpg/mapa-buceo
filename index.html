@@ -4,83 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mapa de Buceo Chile: centros autorizados</title>
-<meta name="description" content="Mapa no oficial de los centros de buceo deportivo autorizados por la DGTM en Chile: capacitación y buceo guiado.">
+<meta name="description" content="Encuentra centros de buceo deportivo autorizados por la DGTM en Chile: dónde están, qué ofrecen y cómo contactarlos. Página no oficial.">
 <meta name="author" content="Daniel Araos Alcayaga">
-<meta name="theme-color" content="#0f1720">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23b3262e'/%3E%3Cpath d='M0 0h9l23 23v9h-9L0 9z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a2a4a">
+<!-- Vista previa al compartir el enlace en LinkedIn, WhatsApp, etc. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Mapa de Buceo Chile">
+<meta property="og:description" content="Centros de buceo deportivo autorizados por la DGTM: dónde están, qué ofrecen y cómo contactarlos.">
+<meta property="og:url" content="https://danielaraosalcayaga-jpg.github.io/mapa-buceo/">
+<meta property="og:image" content="https://danielaraosalcayaga-jpg.github.io/mapa-buceo/vista-previa.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23cf2030'/%3E%3Cpath d='M0 0h9l23 23v9h-9L0 9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="estilos.css?v=6">
+<link rel="stylesheet" href="estilos.css?v=7">
 </head>
 <body>
-<header>
-  <div>
-    <p id="etiqueta" class="etiqueta">Chile · Listado DGTM</p>
-    <h1>Mapa de Buceo <span>Chile</span></h1>
-    <p id="bajada" class="bajada">Centros autorizados para capacitación y buceo guiado.</p>
-  </div>
-  <dl class="datos-fuente">
-    <div><dt>Creado por:</dt> <dd>Daniel Araos Alcayaga</dd></div>
-    <div><dt>Fuente:</dt> <dd><a href="https://www.directemar.cl/directemar/intereses-maritimos/buceo-y-deportes-nauticos/buceo-deportivo/entidades-de-buceo-deportivo" target="_blank" rel="noopener">listado oficial DGTM ↗</a></dd></div>
-    <div><dt>Cobertura:</dt> <dd id="cobertura">…</dd></div>
-    <div><dt>Aviso:</dt> <dd>página no oficial</dd></div>
-  </dl>
+<header id="cabecera">
+  <svg class="bandera" viewBox="0 0 54 38" role="img" aria-label="Bandera de buceo"><rect width="54" height="38" rx="3" fill="#cf2030"/><path d="M0 0h13l41 29v9H41L0 9z" fill="#fff"/></svg>
+  <div><h1>Mapa de Buceo Chile</h1><p class="bajada">Centros de buceo deportivo autorizados</p><p class="autor-cel">Creado por Daniel Araos Alcayaga</p></div>
+  <p class="autor"><b>Creado por Daniel Araos Alcayaga</b><br><span id="fuente">Datos de la DGTM</span>. Página no oficial</p>
+  <button id="abrir-info" type="button">Sobre los datos</button>
 </header>
 
-<section id="cifras" class="cifras" aria-label="Cifras según el filtro" tabindex="0"></section>
-
 <main>
-  <section class="caja caja-mapa" aria-labelledby="t-mapa">
-    <div class="cabeza"><h2 id="t-mapa">Mapa de centros</h2><span id="conteo" aria-live="polite">Cargando…</span></div>
-    <form id="filtros" role="search">
-      <input id="buscar" type="search" placeholder="Nombre, contacto o lugar" aria-label="Buscar centro" autocomplete="off" enterkeyhint="search">
-      <button id="cerca" type="button">◎ Cerca de mí</button>
-      <select id="tipo" aria-label="Tipo de autorización">
-        <option value="">Todo tipo</option>
-        <option value="capacitacion">Capacitación</option>
-        <option value="guiado">Buceo guiado</option>
-        <option value="ambas">Ambas</option>
-      </select>
-      <select id="region" aria-label="Región"><option value="">Todas las regiones</option></select>
-      <select id="actividad" aria-label="Actividad"><option value="">Toda actividad</option></select>
-      <select id="base" aria-label="Fondo del mapa"><option value="oscuro">◐ Base: oscura</option><option value="clara">◑ Base: clara</option></select>
-      <button id="limpiar" type="button" hidden>Quitar filtros</button>
-    </form>
-    <div id="mapa" class="oscuro" aria-label="Mapa de centros de buceo"></div>
-    <ul class="leyenda" aria-label="Qué significa cada punto">
-      <li><i style="--c:var(--cap)"></i>Capacitación</li>
-      <li><i style="--c:var(--gui)"></i>Buceo guiado</li>
-      <li><i style="--c:var(--amb)"></i>Ambas en el lugar</li>
-      <li><i class="hueco"></i>Hueco: por verificar</li>
-    </ul>
-  </section>
+  <section id="mapa" aria-label="Mapa de centros de buceo"></section>
+  <ul class="leyenda" aria-label="Qué significa cada boya">
+    <li><i class="boya cap"></i>Capacitación</li><li><i class="boya gui"></i>Buceo guiado</li><li><i class="boya amb"></i>Ambas</li><li><i class="boya aro"></i>Por verificar</li>
+  </ul>
 
-  <section id="panel" class="caja" aria-labelledby="t-panel">
-    <div class="cabeza"><h2 id="t-panel">Centros</h2>
-      <div class="vistas" role="group" aria-label="Qué mostrar"><button type="button" data-vista="lista" aria-pressed="true">Centros</button><button type="button" data-vista="lugares" aria-pressed="false">Lugares</button></div>
-    </div>
+  <section id="lado" aria-label="Centros">
+    <form id="filtros" role="search">
+      <input id="buscar" type="search" placeholder="Busca un centro, persona o lugar" aria-label="Busca un centro, persona o lugar" autocomplete="off" enterkeyhint="search">
+      <fieldset class="tipos"><legend class="oculto">Tipo de autorización</legend>
+        <label><input type="radio" name="tipo" value="" checked><span>Todos</span></label>
+        <label><input type="radio" name="tipo" value="capacitacion"><span>Capacitación</span></label>
+        <label><input type="radio" name="tipo" value="guiado"><span>Guiado</span></label>
+        <label><input type="radio" name="tipo" value="ambas"><span>Ambas</span></label>
+      </fieldset>
+      <div class="fila">
+        <select id="region" aria-label="Región"><option value="">Todo Chile</option></select>
+        <select id="actividad" aria-label="Actividad"><option value="">Toda actividad</option></select>
+        <button id="cerca" type="button">Cerca de mí</button>
+      </div>
+    </form>
+    <p class="cuenta"><span id="conteo" aria-live="polite">Cargando…</span> <button id="limpiar" type="button" hidden>Quitar filtros</button></p>
+    <p class="nota-cel">Página no oficial. <span id="fuente-cel">Datos de la DGTM</span></p>
     <div id="contenido" tabindex="-1"></div>
   </section>
+
+  <nav id="regla" aria-labelledby="t-regla"><h2 id="t-regla">De norte a sur</h2><ol id="regiones"></ol><h2>Islas</h2><ol id="islas"></ol></nav>
 </main>
 
-<section class="caja graficos" aria-label="Gráficos según el filtro">
-  <div><h2>Centros por región</h2><div id="g-region"></div></div>
-  <div><h2>Tipo de autorización</h2><div id="g-tipo"></div></div>
-  <div><h2>Actividades autorizadas</h2><div id="g-actividad"></div></div>
-</section>
-
-<section id="notas" class="notas" aria-label="Lo más importante"></section>
-
-<footer>
-  <p>Confirma la vigencia de la autorización en el listado oficial antes de contratar. Un centro que trabaja en varias regiones o realiza varias actividades se cuenta en cada una.</p>
-  <p id="pie-fuente"></p>
-  <p>© 2026 Daniel Araos Alcayaga. Diseño, desarrollo y organización de la información. Todos los derechos reservados. Los datos oficiales son de la DGTM y los mapas, de los colaboradores de OpenStreetMap.</p>
-</footer>
+<dialog id="info" aria-labelledby="t-info">
+  <h2 id="t-info">Sobre los datos</h2>
+  <p id="resumen-datos"></p>
+  <p>Cada registro se cotejó con los PDF oficiales. Lo que el listado trae incompleto o mal escrito se muestra tal cual y con un aviso.</p>
+  <p><b>Por verificar</b> significa que el listado no indica el punto exacto: la posición es aproximada. Llama al centro antes de viajar.</p>
+  <p>Un centro que trabaja en varias regiones se cuenta en cada una. Confirma la vigencia de la autorización en el <a href="https://www.directemar.cl/directemar/intereses-maritimos/buceo-y-deportes-nauticos/buceo-deportivo/entidades-de-buceo-deportivo" target="_blank" rel="noopener">listado oficial de la DGTM</a> antes de contratar.</p>
+  <p class="legal">© 2026 Daniel Araos Alcayaga. Los datos oficiales son de la DGTM, y los mapas y ubicaciones, de los colaboradores de OpenStreetMap. Esta página no pertenece a la DGTM ni a la Armada de Chile.</p>
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
 <noscript>Esta página necesita JavaScript para mostrar el mapa.</noscript>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="datos.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="datos.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

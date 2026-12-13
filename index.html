@@ -21,13 +21,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="estilos.css?v=7">
+<link rel="stylesheet" href="estilos.css?v=8">
 </head>
 <body>
 <header id="cabecera">
   <svg class="bandera" viewBox="0 0 54 38" role="img" aria-label="Bandera de buceo"><rect width="54" height="38" rx="3" fill="#cf2030"/><path d="M0 0h13l41 29v9H41L0 9z" fill="#fff"/></svg>
   <div><h1>Mapa de Buceo Chile</h1><p class="bajada">Centros de buceo deportivo autorizados</p><p class="autor-cel">Creado por Daniel Araos Alcayaga</p></div>
   <p class="autor"><b>Creado por Daniel Araos Alcayaga</b><br><span id="fuente">Datos de la DGTM</span>. Página no oficial</p>
+  <button id="ver-cifras" type="button" data-cifras>Cifras</button>
   <button id="abrir-info" type="button">Sobre los datos</button>
 </header>
 
@@ -53,12 +54,28 @@
       </div>
     </form>
     <p class="cuenta"><span id="conteo" aria-live="polite">Cargando…</span> <button id="limpiar" type="button" hidden>Quitar filtros</button></p>
-    <p class="nota-cel">Página no oficial. <span id="fuente-cel">Datos de la DGTM</span></p>
+    <p class="nota-cel">Página no oficial. <span id="fuente-cel">Datos de la DGTM</span>. <button type="button" data-cifras>Ver cifras</button></p>
     <div id="contenido" tabindex="-1"></div>
   </section>
 
   <nav id="regla" aria-labelledby="t-regla"><h2 id="t-regla">De norte a sur</h2><ol id="regiones"></ol><h2>Islas</h2><ol id="islas"></ol></nav>
 </main>
+
+<section id="cifras" aria-labelledby="t-cifras" tabindex="-1">
+  <div class="hondo"><div class="ancho">
+    <h2 id="t-cifras">El buceo deportivo en cifras</h2>
+    <p><span class="solo-grande">Cada barra baja desde la superficie: mientras más profunda, más centros trabajan en esa región.</span><span class="solo-chico">Centros que trabajan en cada región, de norte a sur.</span> Valparaíso incluye Rapa Nui y Juan Fernández. Toca una para verla en el mapa.</p>
+    <ol id="g-regiones"></ol>
+  </div></div>
+  <div class="ancho claro">
+    <div class="bloque todo"><h3>Qué están autorizados a hacer</h3><p id="t-tipos"></p><div id="g-tipos"></div></div>
+    <div class="bloque"><h3>Buceo guiado</h3><p>Centros que ofrecen cada actividad</p><ul id="g-guiado" class="barras rojas"></ul></div>
+    <div class="bloque"><h3>Cursos</h3><p>Centros que dictan cada curso</p><ul id="g-cursos" class="barras"></ul></div>
+    <div class="bloque todo"><h3>Los lugares con más centros</h3><p>El tamaño de cada boya indica cuántos centros figuran en ese lugar. Toca una para ver cuáles son.</p><ul id="g-lugares"></ul></div>
+  </div>
+</section>
+
+<footer><div class="ancho"><p id="pie-datos"></p><p>© 2026 Daniel Araos Alcayaga. Mapas y ubicaciones: colaboradores de OpenStreetMap.</p></div></footer>
 
 <dialog id="info" aria-labelledby="t-info">
   <h2 id="t-info">Sobre los datos</h2>
@@ -72,6 +89,6 @@
 <noscript>Esta página necesita JavaScript para mostrar el mapa.</noscript>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="datos.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

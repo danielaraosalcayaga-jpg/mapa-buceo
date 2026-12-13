@@ -92,6 +92,7 @@
       if (!zona && !palabras.length) verChile(!quieto); else if (todos.length) enfocar(continente.length ? continente : todos);
     }
     dibujar();
+    completa = false;
     mostrarLista();
   }
 
@@ -117,6 +118,7 @@
     return `<li><button type="button" data-id="${esc(c.id)}"><i class="boya ${clase([c])}"></i><span><strong>${esc(c.nombre)}</strong>
       <small>${l ? esc(l.nombre) : "Sin ubicación en el mapa"}${c.lugares.length > 1 ? ` y ${c.lugares.length - 1} más` : ""}${yo && l ? `, ${km(l)}` : ""}</small><small>${tipos(c)}</small></span></button></li>`;
   };
+  let completa = false;   // en celular la lista parte corta, para llegar fácil a las cifras
   let altura = 0, encuadre = null;   // dónde iban la lista y el mapa, para volver al mismo punto
   history.scrollRestoration = "manual";
   function volver() {
@@ -134,7 +136,9 @@
   }
   function mostrarLista() {
     if (abierta) { abierta = null; dibujar(); }
-    pintar("lista", visibles.length ? `<ul class="lista">${visibles.map(item).join("")}</ul>` : "<p>Ningún centro coincide. Prueba con otra palabra o quita un filtro.</p>");
+    const corta = !grande.matches && !completa && visibles.length > 15;
+    pintar("lista", visibles.length ? `<ul class="lista">${(corta ? visibles.slice(0, 12) : visibles).map(item).join("")}</ul>${corta ? `<button id="todos" type="button">Ver los ${visibles.length} centros</button>` : ""}` : "<p>Ningún centro coincide. Prueba con otra palabra o quita un filtro.</p>");
+    if (corta) $("todos").onclick = () => { completa = true; mostrarLista(); contenido.querySelectorAll("[data-id]")[12].focus({ preventScroll: true }); };
   }
   function mostrarLugar(l, centros) {
     sinFicha();
@@ -237,6 +241,38 @@
 
   $("fuente-cel").textContent = $("fuente").textContent = `Datos ${datos.fuente}`;
   $("resumen-datos").textContent = `Esta página reúne ${datos.filas.length} autorizaciones de ${conteo(datos.centros.length)}, tomadas de los dos listados de buceo deportivo de la DGTM (${datos.fuente.replace(/^DGTM,?\s*/, "")}).`;
+
+  // ---------- Cifras del final: siempre de todo Chile, sin filtros ----------
+  function cifras() {
+    const todos = datos.centros, cuantos = (f) => todos.filter(f).length;
+    const regiones = REGIONES.map((r) => [r, cuantos((c) => centroEnZona(c, r))]), max = Math.max(...regiones.map((r) => r[1]));
+    $("g-regiones").innerHTML = regiones.map(([r, n]) => `<li><button type="button" data-ver="region" data-valor="${esc(r)}" aria-label="${esc(r)}: ${conteo(n)}" style="--p:${n / max}"><span>${esc(r)}</span><i>${n}</i></button></li>`).join("");
+
+    const ambas = cuantos((c) => c.tipos.length === 2), gui = cuantos((c) => c.tipos.includes("guiado")) - ambas, cap = cuantos((c) => c.tipos.includes("capacitacion")) - ambas;
+    const partes = [["Solo buceo guiado", gui, "gui"], ["Ambas", ambas, "amb"], ["Solo capacitación", cap, "cap"]];
+    $("t-tipos").textContent = `Cada uno de los ${todos.length} centros cuenta una vez.`;
+    $("g-tipos").innerHTML = `<div class="franja" aria-hidden="true">${partes.map(([, n, c]) => `<i class="${c}" style="--n:${n}"></i>`).join("")}</div>
+      <div class="partes">${partes.map(([t, n]) => `<span style="--n:${n}"><b>${n}</b>${t}</span>`).join("")}</div>`;
+
+    const act = [...new Set(todos.flatMap((c) => c.actividades))].map((a) => [a, cuantos((c) => c.actividades.includes(a))]).sort((a, b) => b[1] - a[1]);
+    const tope = act[0][1], curso = (a) => /^Curso/.test(a[0]);
+    const barras = (filas) => filas.map(([a, n]) => `<li><button type="button" data-ver="actividad" data-valor="${esc(a)}" style="--p:${n / tope}"><span>${esc(a)}</span><b>${n}</b></button></li>`).join("");
+    $("g-guiado").innerHTML = barras(act.filter((a) => !curso(a)));
+    $("g-cursos").innerHTML = barras(act.filter(curso));
+
+    // Solo los lugares que superan al noveno, para no cortar un empate
+    const ls = [...datos.lugares].sort((a, b) => b.centros.length - a.centros.length), corte = ls[8].centros.length;
+    $("g-lugares").innerHTML = ls.filter((l) => l.centros.length > corte).map((l) => `<li><button type="button" data-lugar="${datos.lugares.indexOf(l)}" aria-label="${esc(l.nombre)}: ${conteo(l.centros.length)}"><span class="agua"><i class="boya ${clase(l.centros)}" style="--d:${Math.round(25 * Math.sqrt(l.centros.length))}px;font-style:normal">${l.centros.length}</i></span><span>${esc(l.nombre)}</span></button></li>`).join("");
+    $("pie-datos").textContent = `Fuente: ${datos.fuente}. Cifras referenciales: un centro que trabaja en varias regiones, actividades o lugares se cuenta en cada uno. Página no oficial.`;
+
+    const limpiar = () => { $("buscar").value = $("region").value = $("actividad").value = ""; document.querySelector("[name=tipo]").checked = true; };
+    document.querySelectorAll("[data-ver]").forEach((b) => (b.onclick = () => { limpiar(); $(b.dataset.ver).value = b.dataset.valor; cambiar(); scrollTo(0, 0); }));
+    document.querySelectorAll("#g-lugares button").forEach((b) => (b.onclick = () => {
+      const l = datos.lugares[b.dataset.lugar]; limpiar(); cambiar(); mostrarLugar(l, l.centros); enfocar([[l.lat, l.lon]]); if (grande.matches) scrollTo(0, 0);
+    }));
+    document.querySelectorAll("[data-cifras]").forEach((b) => (b.onclick = () => { $("cifras").scrollIntoView({ behavior: quieto ? "auto" : "smooth" }); $("cifras").focus({ preventScroll: true }); }));
+  }
+  cifras();
 
   filtrar(false);
   if (location.hash) ruta();

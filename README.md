@@ -17,7 +17,7 @@ No incluye lo que pertenece a terceros: los listados oficiales (DGTM), los mapas
 | `index.html` | La página que ven los visitantes |
 | `estilos.css` | Colores y tamaños |
 | `vista-previa.png` | Imagen que aparece al compartir el enlace |
-| `app.js` | Mapa, filtros, regiones, fichas y "Cerca de mí" |
+| `app.js` | Mapa, filtros, regiones, fichas, cifras del final y "Cerca de mí" |
 | `datos.js` | Lee los CSV y une las entidades repetidas |
 | `revisar.html` | Tu página de control: dice qué falta completar |
 | `datos/centros.csv` | **El listado de la DGTM. Es el que se reemplaza** |

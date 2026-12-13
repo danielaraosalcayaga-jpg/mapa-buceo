@@ -213,37 +213,47 @@
       ${l.porVerificar ? `<p>${PV}. ${esc(l.nota)}</p>` : ""}<ul class="lista">${cs.map(item).join("")}</ul>`);
     verPanel();
   }
+  // Nombre oficial de cada lista y texto de un dato de contacto
+  const LISTA = { capacitacion: ["Capacitación", "A-41/012"], guiado: ["Buceo recreativo guiado", "A-41/010"] };
+  const dato = (x) => x.enlace ? `<a href="${esc(x.enlace)}"${x.tipo === "web" ? ' target="_blank" rel="noopener"' : ""}>${esc(x.texto)}</a>`
+    : `${esc(x.texto)} <small class="dudoso">así figura en el listado; parece incompleto</small>`;
+  const unir = (lista) => lista.map(dato).join("<br>");
+
   function mostrarFicha(c) {
     vista = { tipo: "ficha" };
-    const enlace = (x) => `<li>${x.enlace ? `<a href="${esc(x.enlace)}"${x.tipo === "web" ? ' target="_blank" rel="noopener"' : ""}>${esc(x.texto)}</a>`
-      : `${esc(x.texto)} <small>(incompleto o mal escrito en la fuente)</small>`}</li>`;
+    // Arriba van los datos utilizables; los mal escritos quedan abajo, en su autorización, si hay otro del mismo tipo que sirva.
+    const mejores = (l) => l.some((x) => x.enlace) ? l.filter((x) => x.enlace) : l;
+    const correos = mejores(c.correos.filter((x) => x.tipo === "correo")), webs = c.correos.filter((x) => x.tipo === "web");
+    const resumen = [["Contacto", c.contacto && c.contacto !== c.nombre ? esc(c.contacto).replace(/; /g, "<br>") : ""], ["Teléfono", unir(mejores(c.telefonos))],
+      ["Correo", unir(correos)], ["Sitio web", unir(webs)]].filter(([, v]) => v);
     const sitios = c.lugares.map((l) => `<div class="sitio"><div><strong>${esc(l.nombre)}</strong>
-      ${l.porVerificar ? `<span class="meta">${PV}${l.nota ? ". " + esc(l.nota) : ""}</span>` : l.nota ? `<span class="meta">${esc(l.nota)}</span>` : ""}
-      ${yo ? `<span class="meta">Está ${aKm(l)}</span>` : ""}</div>
+      <span class="meta">${esc(l.region)}${yo ? `, ${aKm(l)}` : ""}</span>
+      ${l.porVerificar ? `<span class="meta">${PV}${l.nota ? ". " + esc(l.nota) : ""}</span>` : `<span class="meta">Lugar identificado en OpenStreetMap${l.nota ? ". " + esc(l.nota) : ""}</span>`}</div>
       <a class="ir" target="_blank" rel="noopener" aria-label="Cómo llegar a ${esc(l.nombre)}" href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lon}">Cómo llegar</a></div>`).join("");
-    const dirs = new Map();
-    c.registros.forEach((r) => { const k = Datos.normalizar(r.direccion); if (k) dirs.set(k, { t: r.direccion, de: [...(dirs.get(k)?.de || []), TIPOS[r.tipo]] }); });
     const otraRegion = c.regionesDGTM.filter((r) => !c.regiones.includes(r));
+    const notas = [c.avisoDireccion, c.motivoUnion && `Esta ficha reúne más de un registro. ${c.motivoUnion}.`,
+      c.sinUbicar && `El listado también menciona lugares que no están en el mapa: ${c.sinUbicar}.`,
+      otraRegion.length && `El listado también lo publica bajo: ${otraRegion.join(", ")}.`].filter(Boolean);
+    const tarjeta = (r) => {
+      const filas = [["Entidad", esc(r.entidad || r.entidad_y_contacto)], ["Persona de contacto", esc(r.contacto || "")],
+        [r.tipo === "guiado" ? "Actividades" : "Cursos", r.hace.length ? r.hace.map(esc).join("<br>") : esc(r.cursos_o_actividades)],
+        ["Resolución", esc(r.resolucion)], ["Lugar de la actividad", r.tipo === "guiado" ? esc(r.lugar_actividad || "No indica") : "La lista de capacitación no lo indica"],
+        ["Dirección", esc(r.direccion || "No indica")], ["Correo y web", unir(r.correos) || "No indica"], ["Teléfono", unir(r.telefonos) || "No indica"],
+        ["Región en el listado", esc(r.region)]].filter(([, v]) => v);
+      return `<section class="autorizacion" style="--c:var(--${r.tipo === "guiado" ? "gui" : "cap"})"><h5>${LISTA[r.tipo][0]}</h5>
+        <p class="meta">Listado ${LISTA[r.tipo][1]}, registro n.º ${esc(r.n_dgtm)}${r.pagina_pdf ? `, página ${esc(r.pagina_pdf)} del PDF` : ""}</p>
+        <dl>${filas.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section>`;
+    };
     pintar("Ficha", `<button class="volver" type="button">← Volver a la lista</button>
       <h3 class="nombre">${esc(c.nombre)}</h3>
       <p>${PUNTO(c)}</p>
-      ${c.contacto && c.contacto !== c.nombre ? `<p>Contacto: ${esc(c.contacto)}</p>` : ""}
-      <p class="meta">${esc(c.actividades.join(", "))}</p>
+      <dl class="resumen">${resumen.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
       <h4>${c.segun === "dirección" ? "Ubicación según la dirección" : "Dónde realiza la actividad"}</h4>
       ${sitios || "<p>Este centro aún no tiene ubicación en el mapa.</p>"}
-      ${c.sinUbicar ? `<p class="meta">También menciona, sin ubicar en el mapa: ${esc(c.sinUbicar)}.</p>` : ""}
-      ${otraRegion.length ? `<p class="meta">El listado DGTM también lo publica bajo: ${esc(otraRegion.join(", "))}.</p>` : ""}
-      <h4>Contacto</h4>
-      <ul class="contactos">${c.telefonos.map(enlace).join("")}${c.correos.map(enlace).join("")}</ul>
-      <h4>Dirección publicada</h4>
-      ${[...dirs.values()].map((d) => `<p>${esc(d.t)}${dirs.size > 1 ? ` <span class="meta">${[...new Set(d.de)].join(" y ")}</span>` : ""}</p>`).join("")}
-      ${c.avisoDireccion ? `<p class="aviso">${esc(c.avisoDireccion)}</p>` : ""}
-      <details><summary>Texto original del listado DGTM</summary>
-      ${c.motivoUnion ? `<p class="aviso">Unificado en esta página. ${esc(c.motivoUnion)}.</p>` : ""}
-      ${c.registros.map((r) => `<dl>${[["Lista", `${r.tipo_autorizacion}, n.º ${r.n_dgtm}`], ["Región", r.region], ["Entidad y contacto", r.entidad_y_contacto],
-        ["Actividades", r.cursos_o_actividades], ["Resolución", r.resolucion], ["Lugar de la actividad", r.lugar_actividad], ["Dirección", r.direccion],
-        ["Correo y web", r.correo_web], ["Teléfono", r.telefono]].filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`).join("")}
-      </details>`);
+      ${notas.length ? `<h4>Ten en cuenta</h4>${notas.map((n) => `<p class="aviso">${esc(n)}</p>`).join("")}` : ""}
+      <h4>${c.registros.length > 1 ? "Autorizaciones" : "Autorización"} según la DGTM</h4>
+      ${c.registros.map(tarjeta).join("")}
+      <p class="meta">Datos: ${esc(datos.fuente)}. <a href="https://www.directemar.cl/directemar/intereses-maritimos/buceo-y-deportes-nauticos/buceo-deportivo/entidades-de-buceo-deportivo" target="_blank" rel="noopener">Ver el listado oficial</a></p>`);
     verPanel();
     if (c.lugares.length) enfocar(c.lugares.map((l) => [l.lat, l.lon]));
     contenido.focus({ preventScroll: true });

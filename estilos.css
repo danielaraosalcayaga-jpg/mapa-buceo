@@ -94,15 +94,15 @@ h4 { margin: 22px 0 6px; color: var(--cobre); font: 700 16px var(--titulo); lett
 .sitio { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linea); }
 .ir { display: inline-flex; align-items: center; height: 44px; padding: 0 12px; border: 1px solid var(--enlace); color: var(--enlace); text-decoration: none; font: 600 13px var(--mono); white-space: nowrap; }
 .ir:hover { background: var(--enlace); color: #0b1118; }
-.contactos { list-style: none; margin: 0; padding: 0; overflow-wrap: anywhere; }
-.contactos li > a { display: inline-block; padding: 10px 0; }
-.contactos li:not(:has(a)) { padding: 10px 0; }
-.aviso { padding: 10px 12px; background: var(--caja2); border-left: 3px solid var(--gui); font-size: 13.5px; }
-details { margin-top: 20px; border-top: 1px solid var(--linea); }
-summary { padding: 12px 0; cursor: pointer; color: var(--enlace); }
-#contenido dl { margin: 0 0 16px; font-size: 13.5px; overflow-wrap: anywhere; }
-#contenido dt { margin-top: 6px; color: var(--suave); } #contenido dd { margin: 0; }
-
+/* Datos en dos columnas: rótulo y valor */
+#contenido dl { margin: 10px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+#contenido dl > div { display: grid; grid-template-columns: 7.2em 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--linea); }
+#contenido dt { color: var(--suave); } #contenido dd { margin: 0; }
+.resumen { font-size: 15px !important; } .resumen a { display: inline-block; padding: 3px 0; }
+.dudoso { display: block; color: #f0c46a; font-size: 12.5px; }
+.autorizacion { margin: 10px 0 14px; padding: 12px 14px 6px; background: var(--fondo); border: 1px solid var(--linea); border-top: 3px solid var(--c); }
+h5 { margin: 0; font: 700 18px/1.2 var(--titulo); }
+.aviso { padding: 10px 12px; background: var(--caja2); border-left: 3px solid var(--cobre); font-size: 14px; }
 /* Gráficos */
 .graficos { display: grid; gap: 28px; margin: 14px 0; padding: 16px 14px; }
 .graficos > div { min-width: 0; }

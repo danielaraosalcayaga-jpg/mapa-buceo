@@ -47,26 +47,20 @@
 
   const unicos = (lista) => [...new Set(lista.filter(Boolean))];
 
-  // Solo se convierten en enlace los teléfonos de 9 dígitos bien formados.
-  function telefonos(texto) {
-    return (texto || "").split(/\s+/).filter(Boolean).flatMap((t) => {
-      const partes = t.match(/9-\d{8}|2-\d{8}|\d{2}-\d{7}/g);
-      if (partes && partes.join("") === t) return partes.map((p) => ({ texto: p, enlace: "tel:+56" + p.replace("-", "") }));
-      if (/^[2-9]\d{8}$/.test(t)) return [{ texto: t, enlace: "tel:+56" + t }];
-      return [{ texto: t, enlace: null }];
-    });
-  }
+  // Cada celda puede traer varios datos, separados por " | " (o por espacios, como en listados antiguos).
+  const separar = (texto) => ((texto || "").includes("|") ? texto.split("|") : /@[\w.-]+ [\w-]+\.\w+/.test(texto) ? [texto] : (texto || "").replace(/<[^>]+>/g, " ").split(/\s+/)).map((t) => t.trim()).filter(Boolean);
 
-  function correosYWebs(texto) {
-    return (texto || "").replace(/<[^>]+>/g, " ")
-      .replace(/(www\.[^\s@]+?\.(?:cl|com))(?=[a-z0-9._-]+@)/gi, "$1 ")
-      .split(/\s+/).filter((t) => /[.@]/.test(t)).map((t) => {
-        if (/^www\.[a-z0-9.-]+\.[a-z]{2,}$/i.test(t)) return { texto: t, tipo: "web", enlace: "http://" + t };
-        if (/^[a-z0-9_-]+(\.[a-z0-9_-]+)*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(t))
-          return { texto: t, tipo: "correo", enlace: "mailto:" + t };
-        return { texto: t, tipo: "correo", enlace: null };
-      });
-  }
+  // Solo se convierten en enlace los teléfonos de 9 dígitos bien formados.
+  const telefonos = (texto) => separar(texto).map((t) => {
+    const n = t.replace(/\D/g, "");
+    return { texto: t, tipo: "teléfono", enlace: /^[2-9]\d{8}$/.test(n) && /^[\d-]+$/.test(t) ? "tel:+56" + n : null };
+  });
+
+  const correosYWebs = (texto) => separar(texto).map((t) => {
+    if (/^www\.[a-z0-9.-]+\.[a-z]{2,}$/i.test(t)) return { texto: t, tipo: "web", enlace: "http://" + t };
+    const bien = /^[a-z0-9_-]+(\.[a-z0-9_-]+)*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(t);
+    return { texto: t, tipo: "correo", enlace: bien ? "mailto:" + t : null };
+  });
 
   function sinRepetir(lista) {
     const vistos = new Map();
@@ -82,7 +76,7 @@
       [/buceador deportivo apnea/i, "Curso de apnea"],
       [/aut[óo]nomo(?! nocturno)/i, "Buceo autónomo guiado"], [/nocturno/i, "Buceo nocturno guiado"],
       [/bautismo/i, "Bautismo submarino"],
-      [/(buceo en|buceo recreativo en|bueco recreativo) apnea/i, "Buceo en apnea guiado"],
+      [/buceo (recreativo )?(en )?apnea/i, "Buceo en apnea guiado"],
     ].filter(([re]) => re.test(t)).map(([, n]) => n);
   }
 
@@ -128,7 +122,8 @@
       const c = centros.get(id);
       const guiado = normalizar(f.tipo_autorizacion).includes("guiado");
       if (e && e.aviso_direccion && guiado) c.avisoDireccion = e.aviso_direccion;
-      c.registros.push({ ...f, tipo: guiado ? "guiado" : "capacitacion", regionDGTM: regionCorta(f.region) });
+      c.registros.push({ ...f, telefonos: telefonos(f.telefono), correos: correosYWebs(f.correo_web),
+        hace: actividades([f.cursos_o_actividades]), tipo: guiado ? "guiado" : "capacitacion", regionDGTM: regionCorta(f.region) });
     }
 
     // 2. Ubicar: primero el lugar de la actividad; si no hay, la dirección.
@@ -164,8 +159,8 @@
       c.regiones = c.lugares.length ? unicos(c.lugares.map((l) => l.region)) : unicos(c.registros.map((r) => r.regionDGTM));
       c.regionesDGTM = unicos(c.registros.map((r) => r.regionDGTM));
       c.actividades = actividades(c.registros.map((r) => r.cursos_o_actividades));
-      c.telefonos = sinRepetir(c.registros.flatMap((r) => telefonos(r.telefono)));
-      c.correos = sinRepetir(c.registros.flatMap((r) => correosYWebs(r.correo_web)));
+      c.telefonos = sinRepetir(c.registros.flatMap((r) => r.telefonos));
+      c.correos = sinRepetir(c.registros.flatMap((r) => r.correos));
       c.indice = normalizar([c.nombre, c.contacto, c.lugares.map((l) => l.nombre + l.region).join(" "),
         c.registros.map((r) => r.entidad_y_contacto + r.lugar_actividad + r.direccion).join(" ")].join(" "));
     }

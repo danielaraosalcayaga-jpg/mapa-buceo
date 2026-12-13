@@ -87,6 +87,7 @@ Si cambias `estilos.css`, `app.js` o `datos.js`, sube también el número (`?v=2
 
 ## Criterios usados
 
+- Los gráficos del final muestran siempre todo Chile, sin filtros. Son referenciales y salen solos de los CSV.
 - Los totales por región cambian con los demás filtros. Un centro que trabaja en varias regiones se cuenta en cada una.
 - Color de la boya: azul es capacitación, rojo es buceo guiado y mitad y mitad es ambas. Centro blanco: ubicación por verificar. El número indica cuántos centros hay. Las boyas cercanas se juntan y se separan al acercar el mapa.
 - Se unieron filas cuando coinciden el nombre o la resolución, o el contacto junto con su teléfono, correo o dirección. Cada ficha conserva el texto original y, si los nombres diferían, el motivo de la unión.

@@ -23,6 +23,7 @@ No incluye lo que pertenece a terceros: los listados oficiales (DGTM), los mapas
 | `datos/entidades.csv` | Qué textos del listado corresponden al mismo centro |
 | `datos/lugares.csv` | Coordenadas de cada lugar y si están verificadas |
 | `datos/ubicaciones.csv` | Qué lugares corresponden a cada texto del listado |
+| `datos/dominios_inexistentes.csv` | Dominios de correos y sitios web que ya no existen |
 
 ## Publicar en GitHub Pages (una sola vez)
 
@@ -92,6 +93,7 @@ Si cambias `estilos.css`, `app.js` o `datos.js`, sube también el número (`?v=2
 - Una ubicación es **exacta** solo si OpenStreetMap tiene ese lugar o ese número de calle. Es la posición del lugar, no necesariamente del local. Centros de pueblo, bahías y calles sin número quedan **por verificar**.
 - La región del filtro es la del lugar en el mapa. Si el listado publica el centro bajo otra, la ficha lo dice.
 - Teléfonos y correos incompletos se muestran tal cual, sin enlace. No se adivinan.
+- Los correos y sitios cuyo dominio ya no existe se muestran sin enlace y con un aviso. La lista está en `datos/dominios_inexistentes.csv`, revisada el 13 de diciembre de 2026. Si un dominio vuelve a funcionar, borra su fila.
 - `centros.csv` se cotejó celda por celda con los dos PDF de la DGTM. El CSV original tenía errores de transcripción (correos, teléfonos, actividades, regiones) que se corrigieron según el PDF.
 - Columnas opcionales de `centros.csv`: `entidad`, `contacto` y `pagina_pdf`. Si un listado nuevo no las trae, la ficha muestra el texto completo. Varios correos o teléfonos en una celda se separan con ` | `.
 - En buceo guiado, región de Coquimbo, las direcciones de las filas 27 a 33 y 36 a 40 parecen corridas una fila **en el propio PDF de la DGTM**. No se corrigieron: las fichas llevan un aviso.

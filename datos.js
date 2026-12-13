@@ -88,16 +88,23 @@
   };
 
   async function cargar() {
-    const [filas, tablaEnt, tablaLug, tablaUbi] = await Promise.all([
+    const [filas, tablaEnt, tablaLug, tablaUbi, caidos] = await Promise.all([
       bajar("centros.csv", ["tipo_autorizacion", "n_dgtm", "region", "entidad_y_contacto", "cursos_o_actividades",
         "resolucion", "lugar_actividad", "direccion", "correo_web", "telefono"]),
       bajar("entidades.csv", ["texto_dgtm", "id", "nombre", "contacto"]),
       bajar("lugares.csv", ["id", "nombre", "latitud", "longitud", "region", "precision"]),
       bajar("ubicaciones.csv", ["texto_dgtm", "lugares", "sin_ubicar"]),
+      bajar("dominios_inexistentes.csv", ["dominio", "revisado"]).catch(() => []),   // opcional
     ]);
 
     const entidades = new Map(tablaEnt.map((e) => [normalizar(e.texto_dgtm), e]));
     const ubicaciones = new Map(tablaUbi.map((u) => [normalizar(u.texto_dgtm), u]));
+    // Correos y webs cuyo dominio ya no existe: se muestran, pero sin enlace y con aviso.
+    const sinDominio = new Map(caidos.map((d) => [d.dominio.toLowerCase(), d.revisado]));
+    const revisarDominio = (x) => {
+      const fecha = x.enlace && sinDominio.get(x.texto.toLowerCase().replace(/^.*@|^www\./, ""));
+      return fecha ? { ...x, enlace: null, caido: fecha } : x;
+    };
     const numero = (t) => { const s = (t || "").replace(",", "."); return s.trim() && isFinite(s) ? Number(s) : NaN; };
     const enChile = (a, o) => a < -17 && a > -57 && o < -66 && o > -110;
     const avisos = { entidadesNuevas: [], textosSinUbicar: [], lugaresMalos: [] };
@@ -122,7 +129,7 @@
       const c = centros.get(id);
       const guiado = normalizar(f.tipo_autorizacion).includes("guiado");
       if (e && e.aviso_direccion && guiado) c.avisoDireccion = e.aviso_direccion;
-      c.registros.push({ ...f, telefonos: telefonos(f.telefono), correos: correosYWebs(f.correo_web),
+      c.registros.push({ ...f, telefonos: telefonos(f.telefono), correos: correosYWebs(f.correo_web).map(revisarDominio),
         hace: actividades([f.cursos_o_actividades]), tipo: guiado ? "guiado" : "capacitacion", regionDGTM: regionCorta(f.region) });
     }
 

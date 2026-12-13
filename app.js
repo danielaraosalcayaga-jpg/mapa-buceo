@@ -216,14 +216,14 @@
   // Nombre oficial de cada lista y texto de un dato de contacto
   const LISTA = { capacitacion: ["Capacitación", "A-41/012"], guiado: ["Buceo recreativo guiado", "A-41/010"] };
   const dato = (x) => x.enlace ? `<a href="${esc(x.enlace)}"${x.tipo === "web" ? ' target="_blank" rel="noopener"' : ""}>${esc(x.texto)}</a>`
-    : `${esc(x.texto)} <small class="dudoso">así figura en el listado; parece incompleto</small>`;
+    : `${esc(x.texto)} <small class="dudoso">${x.caido ? `figura en el listado, pero ${x.tipo === "web" ? "el sitio" : "el dominio del correo"} ya no existe (revisado ${esc(x.caido)})` : "así figura en el listado; parece incompleto"}</small>`;
   const unir = (lista) => lista.map(dato).join("<br>");
 
   function mostrarFicha(c) {
     vista = { tipo: "ficha" };
     // Arriba van los datos utilizables; los mal escritos quedan abajo, en su autorización, si hay otro del mismo tipo que sirva.
     const mejores = (l) => l.some((x) => x.enlace) ? l.filter((x) => x.enlace) : l;
-    const correos = mejores(c.correos.filter((x) => x.tipo === "correo")), webs = c.correos.filter((x) => x.tipo === "web");
+    const correos = mejores(c.correos.filter((x) => x.tipo === "correo")), webs = mejores(c.correos.filter((x) => x.tipo === "web"));
     const resumen = [["Contacto", c.contacto && c.contacto !== c.nombre ? esc(c.contacto).replace(/; /g, "<br>") : ""], ["Teléfono", unir(mejores(c.telefonos))],
       ["Correo", unir(correos)], ["Sitio web", unir(webs)]].filter(([, v]) => v);
     const sitios = c.lugares.map((l) => `<div class="sitio"><div><strong>${esc(l.nombre)}</strong>

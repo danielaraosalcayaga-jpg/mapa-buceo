@@ -13,7 +13,7 @@ li { margin: 6px 0; overflow-wrap: anywhere; } .ok { color: #5cc4b5; font-weight
 <h1>Revisión de datos</h1>
 <p>Abre esta página cada vez que cambies el CSV. Te dice qué falta completar.</p>
 <div id="r">Revisando…</div>
-<script src="datos.js?v=5"></script>
+<script src="datos.js?v=6"></script>
 <script>
 (async () => {
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -31,7 +31,9 @@ li { margin: 6px 0; overflow-wrap: anywhere; } .ok { color: #5cc4b5; font-weight
     sec("Lugares con coordenadas no válidas", "Corrige latitud y longitud en <code>datos/lugares.csv</code>.", d.avisos.lugaresMalos.map(esc)) +
     sec("Lugares por verificar", "Cuando confirmes el punto, corrige las coordenadas y cambia <code>por verificar</code> por <code>exacta</code> en <code>datos/lugares.csv</code>.", d.lugares.filter((l) => l.porVerificar).sort((a, b) => b.centros.length - a.centros.length).map((l) => `${esc(l.nombre)} (${l.centros.length}). ${esc(l.nota)}`)) +
     sec("Teléfonos compartidos por centros distintos", "Puede ser normal o un error del listado.", [...tels].filter(([, c]) => c.length > 1).map(([t, c]) => `${esc(t.slice(4))}: ${c.map(esc).join("; ")}`)) +
-    sec("Correos, webs o teléfonos mal escritos en la fuente", "Se muestran tal cual, sin enlace.", d.centros.flatMap((c) => [...c.telefonos, ...c.correos].filter((x) => !x.enlace).map((x) => `${esc(c.nombre)}: ${esc(x.texto)}`)));
+    sec("Correos, webs o teléfonos mal escritos en la fuente", "Se muestran tal cual, sin enlace.", d.centros.flatMap((c) => [...c.telefonos, ...c.correos].filter((x) => !x.enlace && !x.caido).map((x) => `${esc(c.nombre)}: ${esc(x.texto)}`))) +
+    sec("Correos y webs con dominio inexistente", "Figuran en el listado, pero el dominio ya no existe. Se anotan en <code>datos/dominios_inexistentes.csv</code>.", d.centros.flatMap((c) => c.correos.filter((x) => x.caido).map((x) => `${esc(c.nombre)}: ${esc(x.texto)}`))) +
+    sec("Centros sin teléfono ni correo utilizables", "No hay cómo contactarlos con los datos del listado.", d.centros.filter((c) => !c.telefonos.some((x) => x.enlace) && !c.correos.some((x) => x.enlace && x.tipo === "correo")).map((c) => esc(c.nombre)));
 })();
 </script>
 </body>

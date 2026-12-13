@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buceo Deportivo Chile: centros autorizados</title>
+<meta name="description" content="Mapa no oficial de los centros de buceo deportivo autorizados por la DGTM en Chile: capacitación y buceo guiado.">
+<meta name="theme-color" content="#0f1720">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23b3262e'/%3E%3Cpath d='M0 0h9l23 23v9h-9L0 9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="estilos.css?v=3">
+</head>
+<body>
+<header>
+  <div>
+    <p id="etiqueta" class="etiqueta">Chile · Listado DGTM</p>
+    <h1>Buceo Deportivo <span>Chile</span></h1>
+    <p id="bajada" class="bajada">Centros autorizados para capacitación y buceo guiado.</p>
+  </div>
+  <dl class="datos-fuente">
+    <div><dt>Fuente:</dt> <dd><a href="https://www.directemar.cl/directemar/intereses-maritimos/buceo-y-deportes-nauticos/buceo-deportivo/entidades-de-buceo-deportivo" target="_blank" rel="noopener">listado oficial DGTM ↗</a></dd></div>
+    <div><dt>Cobertura:</dt> <dd id="cobertura">…</dd></div>
+    <div><dt>Aviso:</dt> <dd>página no oficial</dd></div>
+  </dl>
+</header>
+
+<section id="cifras" class="cifras" aria-label="Cifras según el filtro" tabindex="0"></section>
+
+<main>
+  <section class="caja caja-mapa" aria-labelledby="t-mapa">
+    <div class="cabeza"><h2 id="t-mapa">Mapa de centros</h2><span id="conteo" aria-live="polite">Cargando…</span></div>
+    <form id="filtros" role="search">
+      <input id="buscar" type="search" placeholder="Nombre, contacto o lugar" aria-label="Buscar centro" autocomplete="off" enterkeyhint="search">
+      <button id="cerca" type="button">◎ Cerca de mí</button>
+      <select id="tipo" aria-label="Tipo de autorización">
+        <option value="">Todo tipo</option>
+        <option value="capacitacion">Capacitación</option>
+        <option value="guiado">Buceo guiado</option>
+        <option value="ambas">Ambas</option>
+      </select>
+      <select id="region" aria-label="Región"><option value="">Todas las regiones</option></select>
+      <select id="actividad" aria-label="Actividad"><option value="">Toda actividad</option></select>
+      <select id="base" aria-label="Fondo del mapa"><option value="oscuro">◐ Base: oscura</option><option value="clara">◑ Base: clara</option></select>
+      <button id="limpiar" type="button" hidden>Quitar filtros</button>
+    </form>
+    <div id="mapa" class="oscuro" aria-label="Mapa de centros de buceo"></div>
+    <ul class="leyenda" aria-label="Qué significa cada punto">
+      <li><i style="--c:var(--cap)"></i>Capacitación</li>
+      <li><i style="--c:var(--gui)"></i>Buceo guiado</li>
+      <li><i style="--c:var(--amb)"></i>Ambas en el lugar</li>
+      <li><i class="hueco"></i>Hueco: por verificar</li>
+    </ul>
+  </section>
+
+  <section id="panel" class="caja" aria-labelledby="t-panel">
+    <div class="cabeza"><h2 id="t-panel">Centros</h2>
+      <div class="vistas" role="group" aria-label="Qué mostrar"><button type="button" data-vista="lista" aria-pressed="true">Centros</button><button type="button" data-vista="lugares" aria-pressed="false">Lugares</button></div>
+    </div>
+    <div id="contenido" tabindex="-1"></div>
+  </section>
+</main>
+
+<section class="caja graficos" aria-label="Gráficos según el filtro">
+  <div><h2>Centros por región</h2><div id="g-region"></div></div>
+  <div><h2>Tipo de autorización</h2><div id="g-tipo"></div></div>
+  <div><h2>Actividades autorizadas</h2><div id="g-actividad"></div></div>
+</section>
+
+<section id="notas" class="notas" aria-label="Lo más importante"></section>
+
+<footer>
+  <p>Confirma la vigencia de la autorización en el listado oficial antes de contratar. Un centro que trabaja en varias regiones o realiza varias actividades se cuenta en cada una.</p>
+  <p id="pie-fuente"></p>
+</footer>
+<noscript>Esta página necesita JavaScript para mostrar el mapa.</noscript>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="datos.js?v=3"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
